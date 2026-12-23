@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | Twin Cities Animal Rescue</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-
     <header>
         <h1>Contact Twin Cities Animal Rescue</h1>
 
@@ -23,7 +23,6 @@
     </header>
 
     <main>
-
         <section>
             <h2>Get Involved With Our Rescue</h2>
 
@@ -40,28 +39,81 @@
             </p>
         </section>
 
+        <!-- Interactive Interest Tracker -->
+
+        <section aria-labelledby="interest-tracker-heading">
+            <h2 id="interest-tracker-heading">
+                Save Your Rescue Interest
+            </h2>
+
+            <p>
+                Interested in helping Twin Cities Animal Rescue?
+                Select an opportunity below and save your preference.
+                Your selection will be remembered when you return.
+            </p>
+
+            <label for="saved-interest">I'm interested in:</label>
+
+            <select id="saved-interest">
+                <option value="">Choose an opportunity</option>
+                <option value="volunteer">Volunteering</option>
+                <option value="foster">Fostering</option>
+                <option value="adoption">Adoption Information</option>
+            </select>
+
+            <p>
+                <button type="button" id="save-interest">
+                    Save My Interest
+                </button>
+            </p>
+
+            <p id="interest-result" role="status" aria-live="polite">
+                No interest saved yet.
+            </p>
+        </section>
+
+        <!-- Volunteer and Foster Interest Form -->
+
         <section>
             <h2>Volunteer and Foster Interest Form</h2>
 
-            <form action="#" method="get">
+            <p>
+                This is a demonstration form for the website project.
+                It does not send information to the rescue organization.
+            </p>
+
+            <form id="rescue-form" action="#" method="get" novalidate>
 
                 <fieldset>
                     <legend>Personal Information</legend>
 
                     <p>
                         <label for="full-name">Full Name:</label>
-                        <input type="text"
-                               id="full-name"
-                               name="full-name"
-                               required>
+
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="full-name"
+                            required
+                            minlength="2"
+                            aria-describedby="name-error">
+
+                        <span id="name-error"
+                              class="error-message"></span>
                     </p>
 
                     <p>
                         <label for="email">Email Address:</label>
-                        <input type="email"
-                               id="email"
-                               name="email"
-                               required>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            aria-describedby="email-error">
+
+                        <span id="email-error"
+                              class="error-message"></span>
                     </p>
                 </fieldset>
 
@@ -71,29 +123,39 @@
                     <p>
                         <label for="interest">Interest Type:</label>
 
-                        <select id="interest"
-                                name="interest"
-                                required>
+                        <select
+                            id="interest"
+                            name="interest"
+                            required
+                            aria-describedby="interest-error">
 
                             <option value="">Select an option</option>
                             <option value="volunteer">Volunteer</option>
                             <option value="foster">Foster</option>
                             <option value="adoption">Adoption Information</option>
                         </select>
+
+                        <span id="interest-error"
+                              class="error-message"></span>
                     </p>
 
                     <p>
                         <label for="availability">Availability:</label>
 
-                        <select id="availability"
-                                name="availability"
-                                required>
+                        <select
+                            id="availability"
+                            name="availability"
+                            required
+                            aria-describedby="availability-error">
 
                             <option value="">Select availability</option>
                             <option value="weekdays">Weekdays</option>
                             <option value="weekends">Weekends</option>
                             <option value="flexible">Flexible Schedule</option>
                         </select>
+
+                        <span id="availability-error"
+                              class="error-message"></span>
                     </p>
                 </fieldset>
 
@@ -104,28 +166,34 @@
                         <label for="experience">
                             Experience With Pets:
                         </label>
-                    </p>
 
-                    <p>
-                        <textarea id="experience"
-                                  name="experience"
-                                  rows="4"
-                                  cols="40"
-                                  required></textarea>
+                        <textarea
+                            id="experience"
+                            name="experience"
+                            rows="4"
+                            cols="40"
+                            required
+                            aria-describedby="experience-error"></textarea>
+
+                        <span id="experience-error"
+                              class="error-message"></span>
                     </p>
 
                     <p>
                         <label for="message">
                             Additional Message:
                         </label>
-                    </p>
 
-                    <p>
-                        <textarea id="message"
-                                  name="message"
-                                  rows="4"
-                                  cols="40"
-                                  required></textarea>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="4"
+                            cols="40"
+                            required
+                            aria-describedby="message-error"></textarea>
+
+                        <span id="message-error"
+                              class="error-message"></span>
                     </p>
                 </fieldset>
 
@@ -135,6 +203,9 @@
                     </button>
                 </p>
 
+                <p id="form-status"
+                   role="status"
+                   aria-live="polite"></p>
             </form>
         </section>
 
@@ -162,7 +233,6 @@
                 current availability and opportunities.
             </p>
         </section>
-
     </main>
 
     <footer>
@@ -177,6 +247,5 @@
             <a href="index.html">Return to Home</a>
         </p>
     </footer>
-
 </body>
 </html>
